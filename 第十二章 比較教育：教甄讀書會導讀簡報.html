@@ -1,0 +1,113 @@
+<!-- ... existing code ... -->
+      <!-- 顯示輔助開關 -->
+      <div class="flex flex-wrap items-center gap-2">
+        <button type="button" id="contrastBtn" onclick="toggleHighContrast()" class="px-3 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-base font-bold transition cursor-pointer">
+          高對比模式
+        </button>
+        <button type="button" id="fontSizeBtn" onclick="toggleFontSize()" class="px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-base font-bold transition cursor-pointer">
+          特大字體
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- 主舞台區域 -->
+  <main id="stage" class="flex-1 w-full max-w-7xl mx-auto px-3 py-4 sm:px-6 sm:py-6 flex flex-col justify-between gap-4">
+
+    <!-- 投影片容器 -->
+    <section class="slide-panel rounded-3xl border-4 border-slate-300 p-5 sm:p-8 lg:p-10 shadow-2xl min-h-[560px] flex flex-col justify-between">
+
+      <!-- 投影片 1：封面與四大模組總覽 -->
+      <div class="slide-item active slide-enter">
+        <div class="flex flex-col gap-6">
+<!-- ... existing code ... -->
+      <!-- 投影片 2：模組一 朱利安與兩大偏見迷思 -->
+      <div class="slide-item slide-enter">
+        <div class="flex flex-col gap-6">
+<!-- ... existing code ... -->
+      <!-- 投影片 3：模組二 理論與步驟 -->
+      <div class="slide-item slide-enter">
+        <div class="flex flex-col gap-6">
+<!-- ... existing code ... -->
+      <!-- 投影片 4：模組三（上）國際教育調查 -->
+      <div class="slide-item slide-enter">
+        <div class="flex flex-col gap-6">
+<!-- ... existing code ... -->
+      <!-- 投影片 5：模組三（下）各國學制與行政權二維矩陣 -->
+      <div class="slide-item slide-enter">
+        <div class="flex flex-col gap-6">
+<!-- ... existing code ... -->
+      <!-- 投影片 6：模組四 當前重大議題 -->
+      <div class="slide-item slide-enter">
+        <div class="flex flex-col gap-6">
+<!-- ... existing code ... -->
+      <!-- 投影片 7：歷屆考題實戰帶練與互動切換 -->
+      <div class="slide-item slide-enter">
+        <div class="flex flex-col gap-5">
+<!-- ... existing code ... -->
+          <!-- 解析回饋區 -->
+          <div id="quizFeedback" class="bg-[#1e3a5f] text-white rounded-2xl p-5 border-l-8 border-amber-400">
+            <p class="slide-key text-amber-300">
+              點擊上方任一選項，即可查看考題解析與重點！
+            </p>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- 底部翻頁控制列 -->
+    <footer class="flex flex-wrap items-center justify-between gap-4 bg-slate-900 text-white rounded-2xl px-5 py-3 border border-slate-700">
+<!-- ... existing code ... -->
+        activeSlide.classList.add('active', 'slide-enter');
+
+        updateControls();
+      } catch (err) {
+        console.error('切換投影片時發生錯誤：', err);
+      }
+    }
+
+    /**
+     * 下一頁
+     */
+// ... existing code ...
+      if (nextBtn) {
+        nextBtn.disabled = currentSlideIndex === totalSlides - 1;
+      }
+    }
+
+    /**
+     * 切換高對比模式
+     */
+    function toggleHighContrast() {
+<!-- ... existing code ... -->
+      const feedback = document.getElementById('quizFeedback');
+      if (feedback) {
+        feedback.innerHTML = `<p class="slide-key text-amber-300">已切換至第 ${num} 題，請先作答後再點選選項看解析！</p>`;
+      }
+    }
+
+    /**
+     * 顯示考題選項解析
+     */
+    function showAnswer(quizNum, message) {
+      const feedback = document.getElementById('quizFeedback');
+      if (feedback) {
+        feedback.innerHTML = `<p class="slide-key text-amber-300">第 ${quizNum} 題解析：</p><p class="slide-body text-white mt-1">${message}</p>`;
+      }
+    }
+
+    // 支援鍵盤左右方向鍵翻頁
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'ArrowRight') {
+        nextSlide();
+      } else if (event.key === 'ArrowLeft') {
+        prevSlide();
+      }
+    });
+
+    // 初始化
+    updateControls();
+  </script>
+</body>
+</html>
